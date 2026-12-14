@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "lithium-cycler")(type "KiCad")(uri "${KIPRJMOD}/libs/lithium-cycler.pretty")(options "")(descr "Project-specific footprints"))
+)

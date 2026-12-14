@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(cmake *)",
+      "Bash(ninja *)",
+      "Bash(ctest *)",
+      "Bash(clang-format *)",
+      "Bash(arm-none-eabi-size *)",
+      "Bash(arm-none-eabi-nm *)",
+      "Bash(arm-none-eabi-objdump *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)"
+    ],
+    "ask": [
+      "Bash(openocd *)",
+      "Bash(st-flash *)",
+      "Bash(STM32_Programmer_CLI*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Edit(linker/**)",
+      "Edit(bsp/inc/board.h)",
+      "Edit(bsp/inc/stm32h7xx_hal_conf.h)",
+      "Edit(CMakePresets.json)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git push --force*)",
+      "Bash(git reset --hard*)",
+      "Read(.env*)",
+      "Read(**/secrets/**)"
+    ]
+  }
+}

@@ -1,0 +1,317 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "1bd543b4-d584-54a1-baf8-5d5ad4f3ca56")
+	(paper "A3")
+	(title_block
+		(title "Lithium Cell Cycler - Connectors")
+		(date "2026-10-20")
+		(rev "0.1")
+		(company "Lithium Battery Profile Generator")
+		(comment 1 "Skeleton: interfaces and design notes only; no symbols placed yet.")
+	)
+	(lib_symbols)
+	(text "CELL FIXTURES x4 (REQ SYS-001, SAF-012)\nPer channel: 4-wire Kelvin (POS force, POS sense, NEG force, NEG sense) + cell NTC. Cable to an external fixture\nso cells sit outside the electronics enclosure. Keep force and sense separate right up to the cell contact.\nNever tie two channels' negatives together on the fixture side."
+		(exclude_from_sim no)
+		(at 90 46.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "24694d99-8a26-51fe-ac85-95ff0a7410ee")
+	)
+	(text "DC INPUT: barrel jack or screw terminal for 12 V / 4 A.\nUSB-C (device) to the isolated USB buffer on the MCU sheet."
+		(exclude_from_sim no)
+		(at 90 59.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c621bf70-06d8-5542-b0d6-9aa21027c4f6")
+	)
+	(text "Connectors\nHierarchical labels (left) are the sheet interface. Do not rename without updating the root sheet pins."
+		(exclude_from_sim no)
+		(at 25.4 28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f0cf193a-a7c0-5a15-abf6-5b63a8699dda")
+	)
+	(hierarchical_label "CH2_CELL_NEG_S"
+		(shape bidirectional)
+		(at 25.4 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "00be36dd-fb8d-5c85-95c3-181c2c8395a0")
+	)
+	(hierarchical_label "CH3_CELL_NTC"
+		(shape bidirectional)
+		(at 25.4 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "179f6a9c-208e-53fa-83be-f9ef27c62561")
+	)
+	(hierarchical_label "CH4_CELL_POS_F"
+		(shape bidirectional)
+		(at 25.4 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "285b91cb-a424-5f2c-b059-86313f02a0d0")
+	)
+	(hierarchical_label "CH4_CELL_NEG_F"
+		(shape bidirectional)
+		(at 25.4 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2a3919f7-a23c-5a7f-b3b7-8f562bfbfa67")
+	)
+	(hierarchical_label "CH1_CELL_POS_F"
+		(shape bidirectional)
+		(at 25.4 38.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2b28930a-eead-51c7-965c-c5515d4c4d57")
+	)
+	(hierarchical_label "CH2_CELL_NEG_F"
+		(shape bidirectional)
+		(at 25.4 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2d20d693-d73c-5785-96c3-3ec8a3348094")
+	)
+	(hierarchical_label "CH1_CELL_NEG_S"
+		(shape bidirectional)
+		(at 25.4 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "364e8d38-b889-5a3f-91f1-e49a10a76efa")
+	)
+	(hierarchical_label "CH1_CELL_POS_S"
+		(shape bidirectional)
+		(at 25.4 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3849b3c0-ae70-5e6b-bb59-cd7b79010086")
+	)
+	(hierarchical_label "CH3_CELL_NEG_S"
+		(shape bidirectional)
+		(at 25.4 104.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "504f9466-c5e1-529b-b85a-d3551c707451")
+	)
+	(hierarchical_label "CH2_CELL_POS_S"
+		(shape bidirectional)
+		(at 25.4 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "57bf480a-1d85-52a2-9a49-c4a33f9eb9af")
+	)
+	(hierarchical_label "USB_VBUS"
+		(shape output)
+		(at 25.4 154.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5fcb5605-d1dc-5c88-8edc-54f8082f2b3e")
+	)
+	(hierarchical_label "VIN_12V"
+		(shape output)
+		(at 25.4 139.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6200c937-04b1-5c14-bf57-3c5b0885cd9e")
+	)
+	(hierarchical_label "CH1_CELL_NEG_F"
+		(shape bidirectional)
+		(at 25.4 48.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7e08e828-d126-596c-a4fd-1a75cd938262")
+	)
+	(hierarchical_label "CH3_CELL_POS_F"
+		(shape bidirectional)
+		(at 25.4 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "811e37bf-ad01-53f6-81da-9bfd4b1c2add")
+	)
+	(hierarchical_label "CH1_CELL_NTC"
+		(shape bidirectional)
+		(at 25.4 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8902e938-c020-5b42-aaef-4bd9358a37b9")
+	)
+	(hierarchical_label "USB_DM"
+		(shape bidirectional)
+		(at 25.4 149.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "90b2d1b8-400f-5340-9205-3f7a687454da")
+	)
+	(hierarchical_label "CH3_CELL_POS_S"
+		(shape bidirectional)
+		(at 25.4 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b15f861d-22bf-5e2e-8c5d-caf5627ff05c")
+	)
+	(hierarchical_label "USB_DP"
+		(shape bidirectional)
+		(at 25.4 144.78 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d232ed23-bcc1-5e40-99f5-007321ea7957")
+	)
+	(hierarchical_label "CH4_CELL_NEG_S"
+		(shape bidirectional)
+		(at 25.4 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "db24525f-4edc-5a39-b457-ad200b9d9daa")
+	)
+	(hierarchical_label "CH4_CELL_NTC"
+		(shape bidirectional)
+		(at 25.4 134.62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ec583d77-082c-56b3-a051-a497d7907dfe")
+	)
+	(hierarchical_label "CH2_CELL_POS_F"
+		(shape bidirectional)
+		(at 25.4 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f478cbad-b847-5700-9f1f-4cd3e94d6f95")
+	)
+	(hierarchical_label "CH4_CELL_POS_S"
+		(shape bidirectional)
+		(at 25.4 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f47e6c0c-b9b3-546d-8105-d00ac7b1516c")
+	)
+	(hierarchical_label "CH2_CELL_NTC"
+		(shape bidirectional)
+		(at 25.4 83.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f4a83e69-e068-542e-9e0d-011d8cee0397")
+	)
+	(hierarchical_label "CH3_CELL_NEG_F"
+		(shape bidirectional)
+		(at 25.4 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "fc083471-42b1-59f1-a4c7-54062bb38c01")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

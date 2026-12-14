@@ -1,0 +1,17 @@
+(version 1)
+
+# Project rules for the cycler PCB. See hardware/kicad/README.md for the reasoning.
+
+(rule "high-current tracks are at least 1.0 mm"
+  (condition "A.NetClass == 'Power_HC' || A.NetClass == 'Force_HC'")
+  (constraint track_width (min 1.0mm)))
+
+(rule "kelvin sense nets stay clear of power and force nets"
+  (condition "A.NetClass == 'Kelvin_Sense' && (B.NetClass == 'Power_HC' || B.NetClass == 'Force_HC')")
+  (constraint clearance (min 0.4mm)))
+
+(rule "copper to board edge"
+  (constraint edge_clearance (min 0.5mm)))
+
+(rule "hole to hole"
+  (constraint hole_to_hole (min 0.5mm)))

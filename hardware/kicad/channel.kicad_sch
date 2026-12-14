@@ -1,0 +1,273 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "fea9ce4a-70d4-5e46-916d-bcfc7fcd05d1")
+	(paper "A3")
+	(title_block
+		(title "Lithium Cell Cycler - Channel (reused x4)")
+		(date "2026-10-20")
+		(rev "0.1")
+		(company "Lithium Battery Profile Generator")
+		(comment 1 "Skeleton: interfaces and design notes only; no symbols placed yet.")
+	)
+	(lib_symbols)
+	(text "HARDWARE PROTECTION - independent of the MCU (REQ SAF-001..005)\nWindow comparators: OV ~4.30 V (always), UV ~2.0 V (discharge stage only), OC, OT -> latch.\nLatch forces BOTH stages off. FAULT_N reports it, FAULT_CLR resets it. EN is ANDed with the latch.\nAll stage gates pull down by default so reset, brown-out and an unpowered MCU leave the stages OFF.\nPer-channel fuse and reverse-polarity protection at the cell connector."
+		(exclude_from_sim no)
+		(at 90 97.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "05d90608-f571-5694-8d96-a8cb684ee8f9")
+	)
+	(text "DISCHARGE STAGE (REQ SYS-003)\nN-FET + op-amp constant-current load across the cell. Low-side shunt, 4-terminal, <= 50 ppm/degC.\nHeatsink for ~6.3 W per channel at 1.5 A and 4.2 V (REQ THM-001)."
+		(exclude_from_sim no)
+		(at 90 61.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "47d644b3-f4be-53b7-9a1c-94c5d9017a60")
+	)
+	(text "CHARGE STAGE (REQ SYS-003, SAF-001)\nPass element fed from V5P5 with an op-amp CC/CV loop. DAC sets the CV target and the CC limit.\nSimulate loop stability in ngspice before layout (MOSFET gate capacitance, shunt, cell model).\nDissipation estimate: 2 to 4 W at 1.5 A."
+		(exclude_from_sim no)
+		(at 90 46.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "49da8148-ca6d-5629-a24f-2705607c83e8")
+	)
+	(text "Channel (reused x4)\nHierarchical labels (left) are the sheet interface. Do not rename without updating the root sheet pins."
+		(exclude_from_sim no)
+		(at 25.4 28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b4794866-215d-50c2-8d55-3c916ae21a9c")
+	)
+	(text "MEASUREMENT (REQ MEAS-001..004)\n24-bit differential ADC (ADS131M04 class): shunt current, Kelvin-sensed cell voltage, cell NTC.\n16-bit SPI DAC + 2.5 V low-drift reference. One bidirectional shunt for charge and discharge.\nVoltage is sensed at the holder contacts (CELL_POS_S / CELL_NEG_S), never at the power traces."
+		(exclude_from_sim no)
+		(at 90 78.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f0c0d65b-c839-5392-9c62-30e325063e15")
+	)
+	(hierarchical_label "CELL_NTC"
+		(shape bidirectional)
+		(at 25.4 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0e6d799e-ec9c-504c-ba19-4dea7158489f")
+	)
+	(hierarchical_label "CELL_NEG_F"
+		(shape bidirectional)
+		(at 25.4 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1609375e-81bc-5f0f-afe5-ccaf4ae04378")
+	)
+	(hierarchical_label "V3P3"
+		(shape input)
+		(at 25.4 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "18f0cc3a-5c7d-553b-897c-2860a4e8fdda")
+	)
+	(hierarchical_label "EN"
+		(shape input)
+		(at 25.4 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1d039bd8-c9af-5317-84e5-174224a08d8c")
+	)
+	(hierarchical_label "V3P3A"
+		(shape input)
+		(at 25.4 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "23b9aa82-1e03-5094-9eaf-83c856b907db")
+	)
+	(hierarchical_label "CS_ADC"
+		(shape input)
+		(at 25.4 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "40991912-3fb1-5b9d-9314-b02eaf92056f")
+	)
+	(hierarchical_label "V5P5"
+		(shape input)
+		(at 25.4 83.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5c93970c-0564-5bd6-bd5b-ad1569955dc5")
+	)
+	(hierarchical_label "CELL_NEG_S"
+		(shape bidirectional)
+		(at 25.4 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "69a54697-1102-54e4-91e9-d23f0d9dfcc2")
+	)
+	(hierarchical_label "FAULT_CLR"
+		(shape input)
+		(at 25.4 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "77334c94-90a1-527b-a038-9a98da6c5b0c")
+	)
+	(hierarchical_label "FAULT_N"
+		(shape output)
+		(at 25.4 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "88fdadc6-df5c-5328-b1dc-aa45218c2cde")
+	)
+	(hierarchical_label "CS_DAC"
+		(shape input)
+		(at 25.4 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "95f33141-e364-534f-8b33-8aedd1853439")
+	)
+	(hierarchical_label "SPI_MOSI"
+		(shape input)
+		(at 25.4 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b051de9d-3bc8-5aeb-b387-e3b10f2f8c29")
+	)
+	(hierarchical_label "SPI_MISO"
+		(shape output)
+		(at 25.4 48.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b81af504-a62e-5945-96d8-597de1ae6efa")
+	)
+	(hierarchical_label "CELL_POS_S"
+		(shape bidirectional)
+		(at 25.4 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ba02034e-b0f4-5dfc-bf80-58f0f3047d24")
+	)
+	(hierarchical_label "DRDY"
+		(shape output)
+		(at 25.4 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c50f0052-7100-55f1-bcdf-2e3c3797e981")
+	)
+	(hierarchical_label "CELL_POS_F"
+		(shape bidirectional)
+		(at 25.4 104.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d0189e26-c752-5572-9205-b4910b110a8c")
+	)
+	(hierarchical_label "SPI_SCK"
+		(shape input)
+		(at 25.4 38.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ece58e73-2e66-51a9-a8e2-4b2d53148117")
+	)
+	(hierarchical_label "V5A"
+		(shape input)
+		(at 25.4 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f7bb7448-0322-5e1e-8b85-f885d5b86de9")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)
